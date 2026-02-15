@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai là người đẹp trai nhất?</title>
+    <style>
+        /* CSS - Giao diện hiện đại */
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #2ed573;
+            --bg-color: #f1f2f6;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            overflow: hidden; /* Ngăn cuộn trang khi nút nhảy */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+            position: relative;
+        }
+
+        h1 {
+            color: #2f3542;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        /* Nút Thiện - Nút đúng */
+        #btnThien {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 213, 115, 0.3);
+        }
+
+        #btnThien:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(46, 213, 115, 0.5);
+        }
+
+        /* Nút Phúc - Nút chạy trốn */
+        #btnPhuc {
+            background-color: var(--primary-color);
+            color: white;
+            position: absolute; /* Quan trọng để di chuyển tự do */
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+            white-space: nowrap;
+        }
+
+        /* Overlay thông báo đẹp */
+        #customAlert {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .alert-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .alert-box h2 { color: #2ed573; }
+        .alert-box button { margin-top: 15px; background: #333; color: white; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Ai là người đẹp trai nhất?</h1>
+        <div class="btn-group">
+            <button id="btnThien" onclick="showSuccess()">Thiện</button>
+            <button id="btnPhuc">Phúc</button>
+        </div>
+    </div>
+
+    <div id="customAlert">
+        <div class="alert-box">
+            <h2>Chúc mừng! 🎉</h2>
+            <p>Bạn đã chọn đúng người đẹp trai nhất!</p>
+            <button onclick="closeAlert()">Tuyệt vời</button>
+        </div>
+    </div>
+
+    <script>
+        const btnPhuc = document.getElementById('btnPhuc');
+        const customAlert = document.getElementById('customAlert');
+
+        // Hàm di chuyển nút Phúc ngẫu nhiên
+        function moveButton() {
+            // Lấy kích thước màn hình hiện tại
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            // Lấy kích thước nút
+            const btnWidth = btnPhuc.offsetWidth;
+            const btnHeight = btnPhuc.offsetHeight;
+
+            // Tính toán vị trí ngẫu nhiên (tránh việc nút văng ra ngoài màn hình)
+            const randomX = Math.floor(Math.random() * (windowWidth - btnWidth));
+            const randomY = Math.floor(Math.random() * (windowHeight - btnHeight));
+
+            // Cập nhật vị trí mới
+            btnPhuc.style.left = randomX + 'px';
+            btnPhuc.style.top = randomY + 'px';
+            btnPhuc.style.position = 'fixed'; // Chuyển sang fixed để nhảy khắp màn hình
+        }
+
+        // Sự kiện khi di chuột vào nút Phúc
+        btnPhuc.addEventListener('mouseover', moveButton);
+        
+        // Sự kiện khi cố gắng click vào nút Phúc (cho mobile hoặc click nhanh)
+        btnPhuc.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Hàm hiển thị thông báo khi chọn Thiện
+        function showSuccess() {
+            customAlert.style.display = 'flex';
+        }
+
+        function closeAlert() {
+            customAlert.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
